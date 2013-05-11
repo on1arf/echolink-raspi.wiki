@@ -53,18 +53,24 @@ As the raspian linux distribution that comes with the Raspberry pi by default on
 
 Alsa-oss includes some kernel-modules that must be loaded. This is done as follows:
 <ul>
-	<li>Install package:
+	<li>Install package:<br>
 <strong><em>sudo apt-get install alsatools alsa-oss</em></strong></li>
 </ul>
 <ul>
-	<li>Load kernel modules:
+	<li>Load kernel modules:<br>
 <strong><em>sudo modprobe snd-pcm-oss</em></strong>
 <strong><em> sudo modprobe snd-mixer-oss</em></strong></li>
 </ul>
 <ul>
-	<li>Verify that the OSS audio-devices are found:
-<strong><em>ls -l /dev/dsp*</em></strong>
-This should present two devices: /dev/dsp /dev/dsp1.These two interface are software interfaces pointing to particular hardware devices. /dev/dsp is the device of the onboard audio device of the bcm2835 chip of the raspberry pi. This device is playback only. /dev/dsp1 is the device interface for the external USB audio-fob.</li>
+	<li>Verify that the OSS audio-devices are found:<br>
+<strong><em>ls -l /dev/dsp*</em></strong><br>
+<br>
+This should present two devices:<br>
+/dev/dsp<br>
+/dev/dsp1.<br>
+<br>
+These two interface are software interfaces pointing to particular hardware devices. /dev/dsp is the device of the onboard audio device of the bcm2835 chip of the raspberry pi. This device is playback only. <br>
+/dev/dsp1 is the device interface for the external USB audio-fob.</li>
 	<li>For the kernel-modules to be loaded at boottime of the raspberry pi, modify the file below:
 <em><strong>sudo nano -w /etc/modules</strong></em> and add the following lines at the end of the file:
 "snd-mixer-oss snd-pcm-oss".After editing, the file should look like this:</li>

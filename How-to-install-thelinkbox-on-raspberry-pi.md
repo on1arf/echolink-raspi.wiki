@@ -1,0 +1,411 @@
+&nbsp;
+<h2 style="text-align: center;">Installation procedure for setting up an echolink node on a raspberry pi using thelinkbox.</h2>
+<p style="text-align: left;">This document is part of the "build a echolink linknode for less then 100 euro" project and is aimed at people who want to learn more about the raspberry pi or about setting up "infrastructure devices". For this reason, the installation guide conciders a very specific hardware setup:</p>
+
+<ul>
+	<li>raspberry pi as computing device</li>
+	<li>usb audio fob as external interfacing devices</li>
+	<li>(optionally) a USB-to-serial adapter</li>
+	<li>small interface circuit to electrically seperate the computer from the radio. This interface contains no more then 5 components.</li>
+	<li>tranceiver (2nd hand handheld)?</li>
+</ul>
+&nbsp;
+
+With minimal changes, this procedure should also apply to other linux devices, like the pandaboard, the beagleboard, the beaglebone black, pcduino, cutieboard or others.
+
+&nbsp;
+<h4>Step 1: Basic configuration of the raspberry pi, based on "raspbian weezy" distribution</h4>
+The installation starts with the basic installation of <a title="Raspbian Wheezy" href="http://www.raspberrypi.org/downloads" target="_blank">rasbian wheezy</a> linux distribution on the raspberry pi. This procedure is described on a number of places on the net, like on <a title="Raspberry Pi" href="http://www.youtube.com/watch?v=4WdiNQEkiFc" target="_blank">youtube</a><a title="Howto install rasbian wheezy on the raspberry pi" href="http://www.instructables.com/id/How-to-install-Rasbian-Wheezy-on-the-Raspberry-P/" target="_blank">, </a><a title="Howto install rasbian wheezy on the raspberry pi" href="http://www.instructables.com/id/How-to-install-Rasbian-Wheezy-on-the-Raspberry-P/" target="_blank">instructables</a> or <a title="How to Install Wheezy" href="http://simonthepiman.com/4-1-how_to_install_wheezy.php" target="_blank">Simon The Pi Man</a>.
+
+&nbsp;
+
+During the installation procedure ("raspiconfig"), make sure the following steps are done:
+<ul>
+	<li>Do "resize flashcard" to optimise the usage of the flashcard</li>
+	<li>Set the amount of memory for the GPU to the minimum: 16 M</li>
+	<li>change password (VERY important)</li>
+</ul>
+&nbsp;
+
+Afterwards, upgrade the software and the pi to the latest version:
+<ul>
+	<li><strong><em>sudo apt-get update</em></strong></li>
+	<li><strong><em>sudo apt-get upgrade</em></strong></li>
+	<li><strong><em>sudo apt-get dist-upgrade</em></strong></li>
+</ul>
+&nbsp;
+
+&nbsp;
+
+Then reboot to activate the updates:
+<ul>
+	<li><em><strong>sudo reboot</strong></em></li>
+</ul>
+&nbsp;
+
+&nbsp;
+<h4>Step 2: ALSA Sound</h4>
+Linux -like most computer architectures- has a several different API software interfaces to allow applications to deal with audio. The most important ones are OSS (open sound system), ALSA (Advanced Linux Sound Architecture) and portaudio (crossplatform audio API). The "thelinkbox" application uses OSS.
+
+As the raspian linux distribution that comes with the Raspberry pi by default only contains the ALSA API, the "alsa-oss" must be added to the system. This package is a emulation-layer that allows application to use the OSS API, althou on the background, the ALSA API is used.
+
+&nbsp;
+
+Alsa-oss includes some kernel-modules that must be loaded. This is done as follows:
+<ul>
+	<li>Install package:
+<strong><em>sudo apt-get install alsatools alsa-oss</em></strong></li>
+</ul>
+<ul>
+	<li>Load kernel modules:
+<strong><em>sudo modprobe snd-pcm-oss</em></strong>
+<strong><em> sudo modprobe snd-mixer-oss</em></strong></li>
+</ul>
+<ul>
+	<li>Verify that the OSS audio-devices are found:
+<strong><em>ls -l /dev/dsp*</em></strong>
+This should present two devices: /dev/dsp /dev/dsp1.These two interface are software interfaces pointing to particular hardware devices. /dev/dsp is the device of the onboard audio device of the bcm2835 chip of the raspberry pi. This device is playback only. /dev/dsp1 is the device interface for the external USB audio-fob.</li>
+	<li>For the kernel-modules to be loaded at boottime of the raspberry pi, modify the file below:
+<em><strong>sudo nano -w /etc/modules</strong></em> and add the following lines at the end of the file:
+"snd-mixer-oss snd-pcm-oss".After editing, the file should look like this:</li>
+</ul>
+<pre> <em># /etc/modules: kernel modules to load at boot time.</em>
+<em> #</em>
+<em> # This file contains the names of kernel modules that should be loaded</em>
+<em> # at boot time, one per line. Lines beginning with "#" are ignored.</em>
+<em> # Parameters can be specified after the module name.</em>
+<em> snd-bcm2835</em>
+<em> snd-mixer-oss</em>
+<em> snd-pcm-oss</em></pre>
+<ul>
+	<li>save file (<em><strong>control-o</strong></em>) and exit nano (<strong><em>control-x</em></strong>)</li>
+	<li>Reboot the raspberry pi to verify that the modules are correctly loaded at boottime:
+<em><strong>sudo reboot</strong></em></li>
+</ul>
+<ul>
+	<li>After reboot do the following commands to verify that the OSS audio API has correctly detected the audiodevice:
+<em><strong>ls -l /dev/dsp*</strong></em>
+Again, both /dev/dsp and /dev/dsp1 should be shown.</li>
+</ul>
+&nbsp;
+
+&nbsp;
+<h4><strong>Step 3: configuring a fixcd ip-address and port forwarding</strong></h4>
+An echolink node (both in link or a repeater setup) require ipv4 port forwarding to be configured on the router of your network. For that, it is required that the raspberry pi uses a fixed ipaddress on your LAN network.
+
+The process to configure a fixed IP-address on the raspberry pi requires modifying the file /etc/network/interfaces. The process is found on a number of places on the web like: <a title="pi static ip address" href="http://www.raspberryshake.com/raspberry-pistatic-ip-address/"> raspberryshake</a>, <a title="configuring linux / raspberry pi with a fixed ip address" href="http://www.penguintutor.com/blog/viewpost.php?id=wp6306">penguintutor</a> or <a title="configuring a static ip address on your raspberry pi" href="http://www.elinux.org/Configuring_a_Static_IP_address_on_your_Raspberry_Pi">elinux</a>.
+
+Information on how to set up portforwarding for echolink can be found on the <a title="echolink firewall friendly" href="http://www.echolink.org/firewall-friendly.htm">echolink website</a> and on <a title="port forwarding echolink" href="http://portforward.com/english/applications/port_forwarding/Echolink/">portfward.com</a>
+
+&nbsp;
+<h4>Step 4: download source + compile + install "thelinkbox"</h4>
+Execute the following commands:
+<ul>
+	<li><em><strong>wget http://download.thelinkbox.net/thelinkbox-latest.tgz</strong></em></li>
+	<li><em><strong>tar zxvf thelinkbox-latest.tgz</strong></em></li>
+	<li><em><strong>cd thelinkbox</strong></em></li>
+	<li><em><strong> ./configure</strong></em></li>
+	<li><em><strong>make &amp;&amp; make install</strong></em></li>
+</ul>
+&nbsp;
+<h4>Step 5: Prepare thelinkbox</h4>
+Execute the following commands:
+<ul>
+	<li>return to home directory:
+<em><strong>cd</strong></em></li>
+</ul>
+<ul>
+	<li>create dedicated directory:
+<em><strong>mkdir tlb</strong></em>
+<em><strong>cd tlb</strong></em></li>
+</ul>
+<ul>
+	<li>copy three sample configuration files:
+<em><strong>cp ../thelinkbox-0.53/tlb.conf.sample tlb.conf</strong></em>
+<em><strong>cp ../thelinkbox-0.53/port.conf.sample port0.conf</strong></em>
+<em><strong>cp ../thelinkbox-0.53/tlb.cmds.sample tlb.cmds</strong></em></li>
+</ul>
+&nbsp;
+<h4>Step 6: modify tlb.conf</h4>
+Modify the configuration file "tlb.conf". This can be done using the text-editor tool nano:
+<em><strong>nano tlb.conf
+</strong></em>
+
+&nbsp;
+
+The following lines need to be changed in the configuration file:
+<ul>
+	<li>look for the following lines:
+<strong>ConferenceCall = W1AW</strong>Correct this with the correct value: (*)
+<strong><strong>;ConferenceCall = W1AW
+ConferenceCall = ON1ARF-L</strong></strong></li>
+	<li>Line to change:
+<strong><strong>WorkingDir = /usr/home/tlb</strong></strong>Correct line to:
+<strong>; WorkingDir = /usr/home/tlb</strong>
+<strong><strong>WorkingDir = /home/pi/tlb</strong></strong></li>
+	<li>Line to change:
+<strong>include /usr/home/tlb/port0.conf</strong>
+<strong><strong>include /usr/home/tlb/port1.conf</strong></strong>Replace as follows:
+<strong>; include /usr/home/tlb/port0.conf</strong>
+<strong><strong>include /home/pi/tlb/port0.conf</strong></strong></li>
+	<li>Line to change:
+<strong>;ConfEnable = 0</strong>
+Remove ";" to activate this option: as we are a leafnode, there is no need to act as conference between users
+<strong>ConfEnable = 0</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong>ConferencePass = CW</strong>
+Replace with your password:
+<strong>ConferencePass = MyEcholinkPassword</strong> (if that happens to be your password :-) )</li>
+	<li>Line to change:
+<strong>ConferenceQth = Newington, Ct.</strong>
+Replace with your location:
+<strong>ConferenceQth = MyQTH, MyCountry</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong>EmailAdr = w1aw@arrl.net</strong>
+Replace with the email-address the Echolink administrators can use to contact you.
+<strong><strong>EmailAdr = on1arf@example.com</strong></strong></li>
+	<li>Line to change:
+<strong>;RunAsUser = tlb</strong>
+Change to:
+<strong>RunAsUser = pi</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong>;ConfAudioTimeout = 800</strong>
+Replace with higher value (especially is the pi is connected behind a wireless lan network): <strong>ConfAudioTimeout = 3000</strong></li>
+</ul>
+<ul>
+	<li>save file:
+do <strong>control-o control-x</strong></li>
+</ul>
+&nbsp;
+
+(*) Methode to modify text using nano:
+
+use arrows to place cursor at correct line
+press "<strong>control-K</strong>" to delete the line
+press "<strong>control-U</strong>" TWICE to undelete the line + and create an additional line
+place cursor at the beginning of the first line
+type "<strong>;</strong>" to convert line into comment
+place cursor at 2nd line, replace value "W1AW" with correct value
+
+In the end, the line should look like this:
+<em>; ConferenceCall = W1AW</em>
+<em> ConferenceCall = ON1ARF-L</em>
+
+&nbsp;
+<h4><strong>Step 7: modify port0.conf</strong></h4>
+Modify the configuration file "port0.conf". This can be done using the text-editor tool nano:
+<em><strong>nano port0.conf
+</strong></em>
+
+The following lines need to be changed in the configuration file:
+<ul>
+	<li>Line to change:
+<strong>TxKeyMethod = 3</strong>Change to GPIO keying<strong> (*)
+TxKeyMethod = 7</strong> <strong></strong></li>
+</ul>
+<ul>
+	<li>Add this line to select GPIO port 18 for PTT switching
+<strong>GpioSysClassId = 17
+</strong></li>
+</ul>
+(*) for using a USB-to-serial adapter for PTT switching, see below. (bottom of the document).
+<ul>
+	<li>Line to change
+<strong><strong>RxCosMethod = 5</strong></strong>Change to "vox":<strong>
+RxCosMethod = 0</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong>AudioDevice = /dev/dsp</strong>Change to:<strong>
+AudioDevice = /dev/dsp1</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong><strong>;PCMRate = 48000</strong></strong>Remove leading ';' to activate:<strong>
+PCMRate = 48000</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong><strong>CWId = de w1aw</strong></strong>Change to the CW "id" message you would to be send, e.g. your callsign:<strong>
+CWId = ON1ARF</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong>;VoxThreshold = 4000</strong>Change to:
+<strong>VoxThreshold = 500</strong></li>
+</ul>
+<ul>
+	<li>Line to change:
+<strong><strong>;VoxHoldTime = 1250</strong></strong>Change to:<strong>
+VoxHoldTime = 2250</strong></li>
+</ul>
+<ul>
+	<li>Save file:
+do "<strong>control-o control-x</strong>"</li>
+</ul>
+&nbsp;
+
+&nbsp;
+<h4><strong>Step 8: starting thelinkbox</strong></h4>
+To start thelinkbox in debug code:
+
+<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf -d -d</strong>
+
+To start thelinkbox in normal (daemon) mode:
+
+<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf</strong>
+
+&nbsp;
+
+automatic start tlb after rebooting the raspberry pi:
+
+(to be written)
+
+&nbsp;
+
+&nbsp;
+<h4><strong>Step 9: controlling thelinkbox:</strong></h4>
+Thelinkbox contains an application to issues commands to the tlb deamon process: <strong>tlbcmd</strong>. Some commands that can be used are:
+<ul>
+	<li>help</li>
+	<li>connect CALLSIGN-R: connect to repeater via echolink</li>
+	<li>connect CALLSIGN-L: connect to link</li>
+	<li>connect *ECHOTEST*: connect to a echolink conference</li>
+	<li>users: provide list of active connections</li>
+	<li>disconnect CALLSIGN</li>
+	<li>disconnect last</li>
+	<li>disconnect all</li>
+	<li>set TxKeyMethod=0: disable PTT switching.</li>
+	<li>set TxKeyMethod=7: enable PTT switching</li>
+	<li>shutdown (stop tlb)</li>
+</ul>
+&nbsp;
+
+Thelinkbox can also be controlled using DTMF. See the file "tlb.cmds" for a list of commands as have been configured by default on thelinkbox.
+
+&nbsp;
+
+&nbsp;
+<h4><strong>Step 10: setting audio-levels</strong></h4>
+Setting the audio-levels of the echolink node is very important. It must be set sufficiently high for the vox-controlled carrier-sence mechanisme to work correctly. Setting it to high will result in distorted audio.
+
+&nbsp;
+
+To allow linknodes to set the audio-level correctly, the echolink network provides the ECHOTEST conference.
+
+This is the procedure to follow:
+<ul>
+	<li>start up thelinkbox (see above)</li>
+	<li>Connect to the ECHOTEST conference:
+Either use tlbcmd: <strong>tlbcmd "connect *ECHOTEST*"</strong>
+Or use <strong>DTMF</strong> code "<strong>9999</strong>" on your radio</li>
+	<li>Use alsamixer to set audio volume correct:
+do <strong>alsamixer</strong>
+press <strong>F6</strong> to select correct audio device
+press <strong>&lt;TAB&gt;</strong> twice to select both "capture" and "playback" in one screen
+use <strong>arrow-keys</strong> to select correct slider
+Transmit using a radio: listen to returned audio</li>
+	<li>When the audio-level is correct, save audio-settings:
+press <strong>&lt;ESC&gt;</strong> to exit from alsamixer
+do "<strong>sudo alsactl store</strong>"</li>
+	<li>Disconnect from the ECHOTEST conference:
+or using <strong>tlbcmd "disconnect *ECHOTEST*"</strong>
+or via <strong>DTMF</strong> command "<strong>*</strong>"</li>
+</ul>
+&nbsp;
+
+Using standard handheld radios and off-the-shelf USB audio-fob devices, it is not uncommon to have to set up gain and volume parameters very low. Tests using a wouxum handheld radio showed these values as good working parameters:
+<ul>
+	<li>volume setting on the radio set to 2 out of a scale of 1 to 10</li>
+	<li>alsamixer capture gain set to to 5 (out of a scale of 0 to 100)</li>
+	<li>alsamixer playback ("pcm") set to 25</li>
+</ul>
+&nbsp;
+
+Especially DTMF decoding seams to require very sensitive to the volume settings of the radio and capture gain. Setting the volume of the tranceiver to high can result in very bad performance for DTMF decoding.
+
+&nbsp;
+
+&nbsp;
+<h4><strong>DONE!!!</strong></h4>
+After all this, the link-node is read to use.
+
+Some other things that might be interesting:
+<ul>
+	<li>Check the file "tlb.cmds" for DTMF commands that can be used. This file can be manually addapted to add, remove or change other commands. Don't forget to stop and restart thelinkbox to activate the changed</li>
+	<li>Check the two configuration files (tlb.conf and port0.conf) for other options that can be set or changed. Some other interesting options include APRS to put your node on aprs.fi, using "speech-to-voice" application to play our messages, and others.</li>
+	<li>Check the "hosts" file (/home/pi/hosts) that is created automatically when login into the echolink server. It contains a list of all echolink nodes. Especially interesting are the "converence-servers". Some of them are dedicated for discussions in a certain language, some are more generic chat / net-conferences and others are more technical oriented.</li>
+</ul>
+&nbsp;
+
+For more information and discussions on thelinkbox or echolink in general, there are two mailinglists on yahoo that are quite interesting:
+<ul>
+	<li>http://groups.yahoo.com/group/thelinkbox/</li>
+	<li>http://groups.yahoo.com/group/echolink/</li>
+</ul>
+&nbsp;
+
+&nbsp;
+<h4><strong>Hardware interface to connect Raspberry pi to the transceiver
+</strong></h4>
+Connecting the radio to the raspberry pi can be done in a number of different ways. Most of them are simular to the interfaces using for "digital mode" communication (RTTY, PSK, ...) on HF or for the "c2gmsk project".
+
+&nbsp;
+
+Different options are:
+<ul>
+	<li>The isolation of the audio-signal between the radio and the RPi can be done using capacitors or via coils</li>
+	<li>Switching the PTT of the radio can be done via the serial interface or via a GPIO pin of the RPi.</li>
+</ul>
+&nbsp;
+
+Find below an example of a basic interface-board using DC-blocking capacitors and the GPIO pins of the Raspberry pi. See <a title="RPi Low-Level Peripherals" href="http://elinux.org/RPi_Low-level_peripherals">here</a> for more info on the GPIO pins on the RPi.
+
+&nbsp;
+
+&nbsp;
+<pre>-&gt; Audio in Dongle   -----||----- audio out radio -&gt;
+                          C
+-&gt; audio out dongle  -----||----- audio in  radio -&gt;
+                          C
+
+C = DC-blocking capacitor
+RPi GND (P01-06)         ---------------- gnd
+
+                                    / PTT radio
+                                   /
+RPi GPIO18 (P01-12)  --|&gt;|--|==|--|
+                        D    R    T\
+                                    &gt;---------- gnd
+D = Diode
+R = Resistor (33 K)
+T = Transistor (NPN)</pre>
+&nbsp;
+
+&nbsp;
+
+<strong>Using a USB-to-serial adapter</strong>
+
+If switching the PTT of the tranceiver is done via one of the control-signals of a serial adapter (an approach very common in commercial, the following changes need to be done:
+<ul>
+	<li>In the configuration file "<strong>port0.conf</strong>", "<strong>TxKeyMethod</strong>" must be set to <strong>3</strong> (RTS)</li>
+	<li>In the configuration file "<strong>port0.conf</strong>", "<strong>DevName</strong>" must be set to the serial device used for PTT switching. When using a USB-to-serial adapter, that device will be called "<strong>/dev/ttyUSB0</strong>".</li>
+	<li>In the hardware interface circuit mentioned above, the connection "RPi GND (P01-06)" should be replaced by "<strong>GND (RS232 DB9 pin 5)</strong>"</li>
+	<li>In the hardware interface circuit mentioned above, the connection "RPi GPIO18 (P01-12)" should be replaced by "<strong>RTS (RS2332 DB9 pin 7)</strong>"</li>
+</ul>
+More information about the pin-layout of the DB9 connector for RS232 can be found <a title="DB9 pin layout" href="http://db9-pinout.com/">here</a>.
+
+&nbsp;
+
+Have fun!!!
+
+73
+Kristoff - ON1ARF
+
+(document version 20130511)

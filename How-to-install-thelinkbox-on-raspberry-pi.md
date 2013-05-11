@@ -71,6 +71,7 @@ This should present two devices:<br>
 <br>
 These two interface are software interfaces pointing to particular hardware devices. /dev/dsp is the device of the onboard audio device of the bcm2835 chip of the raspberry pi. This device is playback only. <br>
 /dev/dsp1 is the device interface for the external USB audio-fob.</li>
+<br>
 	<li>For the kernel-modules to be loaded at boottime of the raspberry pi, modify the file below:
 <em><strong>sudo nano -w /etc/modules</strong></em> and add the following lines at the end of the file:
 "snd-mixer-oss snd-pcm-oss".After editing, the file should look like this:</li>
@@ -87,10 +88,8 @@ These two interface are software interfaces pointing to particular hardware devi
 	<li>save file (<em><strong>control-o</strong></em>) and exit nano (<strong><em>control-x</em></strong>)</li>
 	<li>Reboot the raspberry pi to verify that the modules are correctly loaded at boottime:
 <em><strong>sudo reboot</strong></em></li>
-</ul>
-<ul>
-	<li>After reboot do the following commands to verify that the OSS audio API has correctly detected the audiodevice:
-<em><strong>ls -l /dev/dsp*</strong></em>
+	<li>After reboot do the following commands to verify that the OSS audio API has correctly detected the audiodevice:<br>
+<em><strong>ls -l /dev/dsp*</strong></em><br>
 Again, both /dev/dsp and /dev/dsp1 should be shown.</li>
 </ul>
 &nbsp;
@@ -117,23 +116,23 @@ Execute the following commands:
 <h4>Step 5: Prepare thelinkbox</h4>
 Execute the following commands:
 <ul>
-	<li>return to home directory:
+	<li>return to home directory:<br>
 <em><strong>cd</strong></em></li>
 </ul>
 <ul>
-	<li>create dedicated directory:
-<em><strong>mkdir tlb</strong></em>
-<em><strong>cd tlb</strong></em></li>
+	<li>create dedicated directory:<br>
+<em><strong>mkdir tlb</strong></em><br>
+<em><strong>cd tlb</strong></em></li><br>
 </ul>
 <ul>
 	<li>copy three sample configuration files:
-<em><strong>cp ../thelinkbox-0.53/tlb.conf.sample tlb.conf</strong></em>
-<em><strong>cp ../thelinkbox-0.53/port.conf.sample port0.conf</strong></em>
-<em><strong>cp ../thelinkbox-0.53/tlb.cmds.sample tlb.cmds</strong></em></li>
+<em><strong>cp ../thelinkbox-0.53/tlb.conf.sample tlb.conf</strong></em><br>
+<em><strong>cp ../thelinkbox-0.53/port.conf.sample port0.conf</strong></em><br>
+<em><strong>cp ../thelinkbox-0.53/tlb.cmds.sample tlb.cmds</strong></em></li><br>
 </ul>
 &nbsp;
 <h4>Step 6: modify tlb.conf</h4>
-Modify the configuration file "tlb.conf". This can be done using the text-editor tool nano:
+Modify the configuration file "tlb.conf". This can be done using the text-editor tool nano:<br>
 <em><strong>nano tlb.conf
 </strong></em>
 
@@ -141,51 +140,52 @@ Modify the configuration file "tlb.conf". This can be done using the text-editor
 
 The following lines need to be changed in the configuration file:
 <ul>
-	<li>look for the following lines:
-<strong>ConferenceCall = W1AW</strong>Correct this with the correct value: (*)
-<strong><strong>;ConferenceCall = W1AW
-ConferenceCall = ON1ARF-L</strong></strong></li>
-	<li>Line to change:
-<strong><strong>WorkingDir = /usr/home/tlb</strong></strong>Correct line to:
-<strong>; WorkingDir = /usr/home/tlb</strong>
-<strong><strong>WorkingDir = /home/pi/tlb</strong></strong></li>
-	<li>Line to change:
-<strong>include /usr/home/tlb/port0.conf</strong>
-<strong><strong>include /usr/home/tlb/port1.conf</strong></strong>Replace as follows:
-<strong>; include /usr/home/tlb/port0.conf</strong>
-<strong><strong>include /home/pi/tlb/port0.conf</strong></strong></li>
-	<li>Line to change:
-<strong>;ConfEnable = 0</strong>
-Remove ";" to activate this option: as we are a leafnode, there is no need to act as conference between users
+	<li>look for the following lines:<br>
+<strong>ConferenceCall = W1AW</strong>Correct this with the correct value: (*)<br>
+<strong><strong>;ConferenceCall = W1AW<br>
+ConferenceCall = ON1ARF-L</strong></strong></li><br>
+	<li>Line to change:<br>
+<strong><strong>WorkingDir = /usr/home/tlb</strong></strong>Correct line to:<br>
+<strong>; WorkingDir = /usr/home/tlb</strong><br>
+<strong><strong>WorkingDir = /home/pi/tlb</strong></strong></li><br>
+	<li>Line to change:<br>
+<strong>include /usr/home/tlb/port0.conf</strong><br>
+<strong><strong>include /usr/home/tlb/port1.conf</strong></strong>Replace as follows:<br>
+<strong>; include /usr/home/tlb/port0.conf</strong><br>
+<strong><strong>include /home/pi/tlb/port0.conf</strong></strong></li><br>
+	<li>Line to change:<br>
+<strong>;ConfEnable = 0</strong><br>
+Remove ";" to activate this option: as we are a leafnode, there is no need to act as conference between users<br>
 <strong>ConfEnable = 0</strong></li>
 </ul>
 <ul>
-	<li>Line to change:
-<strong>ConferencePass = CW</strong>
-Replace with your password:
-<strong>ConferencePass = MyEcholinkPassword</strong> (if that happens to be your password :-) )</li>
-	<li>Line to change:
-<strong>ConferenceQth = Newington, Ct.</strong>
-Replace with your location:
-<strong>ConferenceQth = MyQTH, MyCountry</strong></li>
+	<li>Line to change:<br>
+<strong>ConferencePass = CW</strong><br>
+Replace with your password:<br>
+<strong>ConferencePass = MyEcholinkPassword</strong> (if that happens to be your password :-) )</li><br>
+	<li>Line to change:<br>
+<strong>ConferenceQth = Newington, Ct.</strong><br>
+Replace with your location:<br>
+<strong>ConferenceQth = MyQTH, MyCountry</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong>EmailAdr = w1aw@arrl.net</strong>
-Replace with the email-address the Echolink administrators can use to contact you.
-<strong><strong>EmailAdr = on1arf@example.com</strong></strong></li>
-	<li>Line to change:
-<strong>;RunAsUser = tlb</strong>
-Change to:
-<strong>RunAsUser = pi</strong></li>
+	<li>Line to change:<br>
+<strong>EmailAdr = w1aw@arrl.net</strong><br>
+Replace with the email-address the Echolink administrators can use to contact you.<br>
+<strong><strong>EmailAdr = on1arf@example.com</strong></strong></li><br>
+	<li>Line to change:<br>
+<strong>;RunAsUser = tlb</strong><br>
+Change to:<br>
+<strong>RunAsUser = pi</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong>;ConfAudioTimeout = 800</strong>
-Replace with higher value (especially is the pi is connected behind a wireless lan network): <strong>ConfAudioTimeout = 3000</strong></li>
+	<li>Line to change:<br>
+<strong>;ConfAudioTimeout = 800</strong><br>
+Replace with higher value (especially is the pi is connected behind a wireless lan network): <br>
+<strong>ConfAudioTimeout = 3000</strong></li>
 </ul>
 <ul>
-	<li>save file:
+	<li>save file:<br>
 do <strong>control-o control-x</strong></li>
 </ul>
 &nbsp;

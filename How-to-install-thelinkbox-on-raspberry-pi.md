@@ -232,7 +232,8 @@ RxCosMethod = 0</strong></li><br>
 </ul>
 <ul>
 	<li>Line to change:<br>
-<strong>AudioDevice = /dev/dsp</strong>Change to:<br>
+<strong>AudioDevice = /dev/dsp</strong><br>
+Change to:<br>
 <strong>AudioDevice = /dev/dsp1</strong></li><br>
 </ul>
 <ul>
@@ -282,7 +283,7 @@ automatic start tlb after rebooting the raspberry pi:<br>
 
 &nbsp;
 <h4><strong>Step 9: controlling thelinkbox:</strong></h4>
-Thelinkbox contains an application to issues commands to the tlb deamon process: <strong>tlbcmd</strong>. Some commands that can be used are:<br>
+Thelinkbox contains an application to issues commands to the tlb daemon process: <strong>tlbcmd</strong>. <br>Some commands that can be used are:<br>
 <ul>
 	<li>help</li>
 	<li>connect CALLSIGN-R: connect to repeater via echolink</li>

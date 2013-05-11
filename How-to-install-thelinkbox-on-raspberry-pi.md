@@ -125,7 +125,7 @@ Execute the following commands:
 <em><strong>cd tlb</strong></em></li><br>
 </ul>
 <ul>
-	<li>copy three sample configuration files:
+	<li>copy three sample configuration files:<br>
 <em><strong>cp ../thelinkbox-0.53/tlb.conf.sample tlb.conf</strong></em><br>
 <em><strong>cp ../thelinkbox-0.53/port.conf.sample port0.conf</strong></em><br>
 <em><strong>cp ../thelinkbox-0.53/tlb.cmds.sample tlb.cmds</strong></em></li><br>
@@ -141,16 +141,19 @@ Modify the configuration file "tlb.conf". This can be done using the text-editor
 The following lines need to be changed in the configuration file:
 <ul>
 	<li>look for the following lines:<br>
-<strong>ConferenceCall = W1AW</strong>Correct this with the correct value: (*)<br>
+<strong>ConferenceCall = W1AW</strong><br>
+Correct this with the correct value: (*)<br>
 <strong><strong>;ConferenceCall = W1AW<br>
 ConferenceCall = ON1ARF-L</strong></strong></li><br>
 	<li>Line to change:<br>
-<strong><strong>WorkingDir = /usr/home/tlb</strong></strong>Correct line to:<br>
+<strong><strong>WorkingDir = /usr/home/tlb</strong></strong><br>
+Correct line to:<br>
 <strong>; WorkingDir = /usr/home/tlb</strong><br>
 <strong><strong>WorkingDir = /home/pi/tlb</strong></strong></li><br>
 	<li>Line to change:<br>
 <strong>include /usr/home/tlb/port0.conf</strong><br>
-<strong><strong>include /usr/home/tlb/port1.conf</strong></strong>Replace as follows:<br>
+<strong><strong>include /usr/home/tlb/port1.conf</strong></strong><br>
+Replace as follows:<br>
 <strong>; include /usr/home/tlb/port0.conf</strong><br>
 <strong><strong>include /home/pi/tlb/port0.conf</strong></strong></li><br>
 	<li>Line to change:<br>
@@ -190,94 +193,96 @@ do <strong>control-o control-x</strong></li>
 </ul>
 &nbsp;
 
-(*) Methode to modify text using nano:
-
-use arrows to place cursor at correct line
-press "<strong>control-K</strong>" to delete the line
-press "<strong>control-U</strong>" TWICE to undelete the line + and create an additional line
-place cursor at the beginning of the first line
-type "<strong>;</strong>" to convert line into comment
-place cursor at 2nd line, replace value "W1AW" with correct value
-
-In the end, the line should look like this:
-<em>; ConferenceCall = W1AW</em>
-<em> ConferenceCall = ON1ARF-L</em>
+(*) Methode to modify text using nano:<br>
+use arrows to place cursor at correct line<br>
+press "<strong>control-K</strong>" to delete the line<br>
+press "<strong>control-U</strong>" TWICE to undelete the line + and create an additional line<br>
+place cursor at the beginning of the first line<br>
+type "<strong>;</strong>" to convert line into comment<br>
+place cursor at 2nd line, replace value "W1AW" with correct value<br>
+<br>
+In the end, the line should look like this:<br>
+<em>; ConferenceCall = W1AW</em><br>
+<em> ConferenceCall = ON1ARF-L</em><br>
+Althou it is not strictly necessairy, it is usually a good idea, when modifying a configuration file, to keep a copy of the lines for later reference. Adding a ';' in front of the linux will invalidate it.<br>
 
 &nbsp;
 <h4><strong>Step 7: modify port0.conf</strong></h4>
-Modify the configuration file "port0.conf". This can be done using the text-editor tool nano:
-<em><strong>nano port0.conf
+Modify the configuration file "port0.conf". This can be done using the text-editor tool nano:<br>
+<em><strong>nano port0.conf<br>
 </strong></em>
-
-The following lines need to be changed in the configuration file:
+<br>
+The following lines need to be changed in the configuration file:<br>
 <ul>
-	<li>Line to change:
-<strong>TxKeyMethod = 3</strong>Change to GPIO keying<strong> (*)
-TxKeyMethod = 7</strong> <strong></strong></li>
+	<li>Line to change:<br>
+<strong>TxKeyMethod = 3</strong>Change to GPIO keying<strong> (*)<br>
+TxKeyMethod = 7</strong> <strong></strong></li><br>
 </ul>
 <ul>
-	<li>Add this line to select GPIO port 18 for PTT switching
-<strong>GpioSysClassId = 17
+	<li>Add this line to select GPIO port 17 for PTT switching:<br>
+<strong>GpioSysClassId = 17<br>
 </strong></li>
 </ul>
-(*) for using a USB-to-serial adapter for PTT switching, see below. (bottom of the document).
+(*) for using a USB-to-serial adapter for PTT switching, see below. (bottom of the document).<br>
 <ul>
-	<li>Line to change
-<strong><strong>RxCosMethod = 5</strong></strong>Change to "vox":<strong>
-RxCosMethod = 0</strong></li>
+	<li>Line to change<br>
+<strong>RxCosMethod = 5</strong><br>
+Change to "vox":<strong><br>
+RxCosMethod = 0</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong>AudioDevice = /dev/dsp</strong>Change to:<strong>
-AudioDevice = /dev/dsp1</strong></li>
+	<li>Line to change:<br>
+<strong>AudioDevice = /dev/dsp</strong>Change to:<br>
+<strong>AudioDevice = /dev/dsp1</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong><strong>;PCMRate = 48000</strong></strong>Remove leading ';' to activate:<strong>
-PCMRate = 48000</strong></li>
+	<li>Line to change:<br>
+<strong>;PCMRate = 48000</strong><br>
+Remove leading ';' to activate:<br>
+<strong>PCMRate = 48000</strong></li>
 </ul>
 <ul>
-	<li>Line to change:
-<strong><strong>CWId = de w1aw</strong></strong>Change to the CW "id" message you would to be send, e.g. your callsign:<strong>
-CWId = ON1ARF</strong></li>
+	<li>Line to change:<br>
+<strong>CWId = de w1aw</strong><br>
+Change to the CW "id" message you would to be send, e.g. your callsign:<br>
+<strong>CWId = ON1ARF</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong>;VoxThreshold = 4000</strong>Change to:
-<strong>VoxThreshold = 500</strong></li>
+	<li>Line to change:<br>
+<strong>;VoxThreshold = 4000</strong><br>
+Change to:<strong>VoxThreshold = 500</strong></li><br>
 </ul>
 <ul>
-	<li>Line to change:
-<strong><strong>;VoxHoldTime = 1250</strong></strong>Change to:<strong>
-VoxHoldTime = 2250</strong></li>
+	<li>Line to change:<br>
+<strong>;VoxHoldTime = 1250</strong><br>
+Change to:<br>
+<strong>VoxHoldTime = 2250</strong></li><br>
 </ul>
 <ul>
-	<li>Save file:
+	<li>Save file:<br>
 do "<strong>control-o control-x</strong>"</li>
 </ul>
 &nbsp;
 
 &nbsp;
 <h4><strong>Step 8: starting thelinkbox</strong></h4>
-To start thelinkbox in debug code:
-
-<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf -d -d</strong>
-
-To start thelinkbox in normal (daemon) mode:
-
-<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf</strong>
-
+To start thelinkbox in debug code:<br>
+<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf -d -d</strong><br>
+<br>
+To start thelinkbox in normal (daemon) mode:<br>
+<br>
+<strong>/usr/local/libexec/tlb -f /home/pi/tlb/tlb.conf</strong><br>
+<br>
 &nbsp;
-
-automatic start tlb after rebooting the raspberry pi:
-
-(to be written)
-
+<br>
+automatic start tlb after rebooting the raspberry pi:<br>
+(to be written)<br>
+<br>
 &nbsp;
 
 &nbsp;
 <h4><strong>Step 9: controlling thelinkbox:</strong></h4>
-Thelinkbox contains an application to issues commands to the tlb deamon process: <strong>tlbcmd</strong>. Some commands that can be used are:
+Thelinkbox contains an application to issues commands to the tlb deamon process: <strong>tlbcmd</strong>. Some commands that can be used are:<br>
 <ul>
 	<li>help</li>
 	<li>connect CALLSIGN-R: connect to repeater via echolink</li>
@@ -308,20 +313,20 @@ To allow linknodes to set the audio-level correctly, the echolink network provid
 This is the procedure to follow:
 <ul>
 	<li>start up thelinkbox (see above)</li>
-	<li>Connect to the ECHOTEST conference:
-Either use tlbcmd: <strong>tlbcmd "connect *ECHOTEST*"</strong>
-Or use <strong>DTMF</strong> code "<strong>9999</strong>" on your radio</li>
-	<li>Use alsamixer to set audio volume correct:
-do <strong>alsamixer</strong>
-press <strong>F6</strong> to select correct audio device
-press <strong>&lt;TAB&gt;</strong> twice to select both "capture" and "playback" in one screen
-use <strong>arrow-keys</strong> to select correct slider
-Transmit using a radio: listen to returned audio</li>
-	<li>When the audio-level is correct, save audio-settings:
-press <strong>&lt;ESC&gt;</strong> to exit from alsamixer
-do "<strong>sudo alsactl store</strong>"</li>
-	<li>Disconnect from the ECHOTEST conference:
-or using <strong>tlbcmd "disconnect *ECHOTEST*"</strong>
+	<li>Connect to the ECHOTEST conference:<br>
+Either use tlbcmd: <strong>tlbcmd "connect *ECHOTEST*"</strong><br>
+Or use <strong>DTMF</strong> code "<strong>9999</strong>" on your radio</li><br>
+	<li>Use alsamixer to set audio volume correct:<br>
+do <strong>alsamixer</strong><br>
+press <strong>F6</strong> to select correct audio device<br>
+press <strong>&lt;TAB&gt;</strong> twice to select both "capture" and "playback" in one screen<br>
+use <strong>arrow-keys</strong> to select correct slider<br>
+Transmit using a radio: listen to returned audio</li><br>
+	<li>When the audio-level is correct, save audio-settings:<br>
+press <strong>&lt;ESC&gt;</strong> to exit from alsamixer<br>
+do "<strong>sudo alsactl store</strong>"</li><br>
+	<li>Disconnect from the ECHOTEST conference:<br>
+or using <strong>tlbcmd "disconnect *ECHOTEST*"</strong><br>
 or via <strong>DTMF</strong> command "<strong>*</strong>"</li>
 </ul>
 &nbsp;

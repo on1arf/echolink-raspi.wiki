@@ -33,6 +33,7 @@ Afterwards, upgrade the software and the pi to the latest version:
 	<li><strong><em>sudo apt-get upgrade</em></strong></li>
 	<li><strong><em>sudo apt-get dist-upgrade</em></strong></li>
 </ul>
+Note that this process can take anything from two up to three hours depending on the speed of the SD cards used. So do make sure you have a good cup of coffee at hand! :-)
 &nbsp;
 
 &nbsp;
@@ -54,7 +55,7 @@ As the raspian linux distribution that comes with the Raspberry pi by default on
 Alsa-oss includes some kernel-modules that must be loaded. This is done as follows:
 <ul>
 	<li>Install package:<br>
-<strong><em>sudo apt-get install alsatools alsa-oss</em></strong></li>
+<strong><em>sudo apt-get install alsa-tools alsa-oss</em></strong></li>
 </ul>
 <ul>
 	<li>Load kernel modules:<br>

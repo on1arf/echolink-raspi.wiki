@@ -111,9 +111,10 @@ Execute the following commands:
 <ul>
 	<li><em><strong>wget http://download.thelinkbox.net/thelinkbox-latest.tgz</strong></em></li>
 	<li><em><strong>tar zxvf thelinkbox-latest.tgz</strong></em></li>
-	<li><em><strong>cd thelinkbox</strong></em></li>
+	<li><em><strong>cd thelinkbox*</strong></em></li>
 	<li><em><strong> ./configure</strong></em></li>
 	<li><em><strong>make &amp;&amp; make install</strong></em></li>
+This process takes about 10 to 15 minutes;<br>
 </ul>
 &nbsp;
 <h4>Step 5: Prepare thelinkbox</h4>

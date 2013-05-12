@@ -59,7 +59,7 @@ Alsa-oss includes some kernel-modules that must be loaded. This is done as follo
 </ul>
 <ul>
 	<li>Load kernel modules:<br>
-<strong><em>sudo modprobe snd-pcm-oss</em></strong>
+<strong><em>sudo modprobe snd-pcm-oss</em></strong><br>
 <strong><em> sudo modprobe snd-mixer-oss</em></strong></li>
 </ul>
 <ul>
@@ -75,7 +75,9 @@ These two interface are software interfaces pointing to particular hardware devi
 <br>
 	<li>For the kernel-modules to be loaded at boottime of the raspberry pi, modify the file below:
 <em><strong>sudo nano -w /etc/modules</strong></em> and add the following lines at the end of the file:
-"snd-mixer-oss snd-pcm-oss".After editing, the file should look like this:</li>
+snd-mixer-oss<br>
+snd-pcm-oss<br>
+After editing, the file should look like this:</li>
 </ul>
 <pre> <em># /etc/modules: kernel modules to load at boot time.</em>
 <em> #</em>

@@ -111,7 +111,31 @@ Execute the following commands:
 <ul>
 	<li><em><strong>wget http://download.thelinkbox.net/thelinkbox-latest.tgz</strong></em></li>
 	<li><em><strong>tar zxvf thelinkbox-latest.tgz</strong></em></li>
-	<li><em><strong>cd thelinkbox*</strong></em></li>
+</ul>
+_<em>Erratum<em>_ added:
+As reported by a number of people, the source-code on "download.thelinkbox.net" does not yet seams to contain the code-changes to add support for GPIO input/output.
+
+For this reason, the following additional commands need to be added to change three files of the source-code of tlb.
+
+<ul>
+Go to the directory containing the source-code:
+	<li><em><strong>cd /home/pi/thelinkbox*/linkbox</strong></em></li>
+<br>
+Make a copy of the original files:
+<li><em><strong>mv configvars.cpp configvars.cpp.orig</strong></em></li>
+<li><em><strong>mv ports.cpp ports.cpp.orig</strong></em></li>
+<li><em><strong>mv ports.h ports.h.orig</strong></em></li>
+<br>
+Get the new files:<br>
+<li><em><strong>wget http://villazeebries.krbonne.net/thelinkbox/configvars.cpp</strong></em></li>
+<li><em><strong>wget http://villazeebries.krbonne.net/thelinkbox/ports.cpp</strong></em></li>
+<li><em><strong>wget http://villazeebries.krbonne.net/thelinkbox/ports.h</strong></em></li>
+</ul>
+
+End of tempory quick-fix.
+
+<ul>
+	<li><em><strong>cd /home/pi/thelinkbox*</strong></em></li>
 	<li><em><strong> ./configure</strong></em></li>
 	<li><em><strong>make &amp;&amp; sudo make install</strong></em></li>
 This process takes about 10 to 15 minutes;<br>

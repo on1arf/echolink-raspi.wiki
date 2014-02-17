@@ -1,13 +1,13 @@
 &nbsp;
 <h2 style="text-align: center;">Installation procedure for setting up an echolink node on a raspberry pi using thelinkbox.</h2>
-<p style="text-align: left;">This document is part of the "build a echolink linknode for less then 100 euro" project and is aimed at people who want to learn more about the raspberry pi or about setting up "infrastructure devices". For this reason, the installation guide conciders a very specific hardware setup:</p>
+<p style="text-align: left;">This document is part of the "build a echolink linknode for less then 100 euro" project and is aimed at people who want to learn more about the raspberry pi or about setting up "infrastructure devices". For this reason, the installation guide considers a very specific hardware setup:</p>
 
 <ul>
 	<li>raspberry pi as computing device</li>
 	<li>usb audio fob as external interfacing devices</li>
 	<li>(optionally) a USB-to-serial adapter</li>
 	<li>small interface circuit to electrically seperate the computer from the radio. This interface contains no more then 5 components.</li>
-	<li>tranceiver (2nd hand handheld)?</li>
+	<li>transceiver (2nd hand handheld)?</li>
 </ul>
 &nbsp;
 
@@ -46,9 +46,9 @@ Then reboot to activate the updates:
 
 &nbsp;
 <h4>Step 2: ALSA Sound</h4>
-Linux -like most computer architectures- has a several different API software interfaces to allow applications to deal with audio. The most important ones are OSS (open sound system), ALSA (Advanced Linux Sound Architecture) and portaudio (crossplatform audio API). The "thelinkbox" application uses OSS.
+Linux -like most computer architectures- has a several different API software interfaces to allow applications to deal with audio. The most important ones are OSS (open sound system), ALSA (Advanced Linux Sound Architecture) and portaudio (cross-platform audio API). The "thelinkbox" application uses OSS.
 
-As the raspian linux distribution that comes with the Raspberry pi by default only contains the ALSA API, the "alsa-oss" must be added to the system. This package is a emulation-layer that allows application to use the OSS API, althou on the background, the ALSA API is used.
+As the raspian linux distribution that comes with the Raspberry pi by default only contains the ALSA API, the "alsa-oss" must be added to the system. This package is a emulation-layer that allows application to use the OSS API, although in the background the ALSA API is used.
 
 &nbsp;
 
@@ -91,17 +91,17 @@ After editing, the file should look like this:</li>
 	<li>save file (<em><strong>control-o</strong></em>) and exit nano (<strong><em>control-x</em></strong>)</li>
 	<li>Reboot the raspberry pi to verify that the modules are correctly loaded at boottime:
 <em><strong>sudo reboot</strong></em></li>
-	<li>After reboot do the following commands to verify that the OSS audio API has correctly detected the audiodevice:<br>
+	<li>After reboot do the following commands to verify that the OSS audio API has correctly detected the audio device:<br>
 <em><strong>ls -l /dev/dsp*</strong></em><br>
 Again, both /dev/dsp and /dev/dsp1 should be shown.</li>
 </ul>
 &nbsp;
 
 &nbsp;
-<h4><strong>Step 3: configuring a fixcd ip-address and port forwarding</strong></h4>
-An echolink node (both in link or a repeater setup) require ipv4 port forwarding to be configured on the router of your network. For that, it is required that the raspberry pi uses a fixed ipaddress on your LAN network.
+<h4><strong>Step 3: configuring a fixed ip-address and port forwarding</strong></h4>
+An echolink node (both in link or a repeater setup) require ipv4 port forwarding to be configured on the router of your network. For that, it is required that the raspberry pi uses a fixed IP address on your LAN network.
 
-The process to configure a fixed IP-address on the raspberry pi requires modifying the file /etc/network/interfaces. The process is found on a number of places on the web like: <a title="pi static ip address" href="http://www.raspberryshake.com/raspberry-pistatic-ip-address/"> raspberryshake</a>, <a title="configuring linux / raspberry pi with a fixed ip address" href="http://www.penguintutor.com/blog/viewpost.php?id=wp6306">penguintutor</a> or <a title="configuring a static ip address on your raspberry pi" href="http://www.elinux.org/Configuring_a_Static_IP_address_on_your_Raspberry_Pi">elinux</a>.
+The process to configure a fixed IP address on the raspberry pi requires modifying the file /etc/network/interfaces. The process is found on a number of places on the web like: <a title="pi static ip address" href="http://www.raspberryshake.com/raspberry-pistatic-ip-address/"> raspberryshake</a>, <a title="configuring linux / raspberry pi with a fixed ip address" href="http://www.penguintutor.com/blog/viewpost.php?id=wp6306">penguintutor</a> or <a title="configuring a static ip address on your raspberry pi" href="http://www.elinux.org/Configuring_a_Static_IP_address_on_your_Raspberry_Pi">elinux</a>.
 
 Information on how to set up portforwarding for echolink can be found on the <a title="echolink firewall friendly" href="http://www.echolink.org/firewall-friendly.htm">echolink website</a> and on <a title="port forwarding echolink" href="http://portforward.com/english/applications/port_forwarding/Echolink/">portfward.com</a>
 
@@ -132,7 +132,7 @@ Get the new files:<br>
 <li><em><strong>wget http://villazeebries.krbonne.net/thelinkbox/ports.h</strong></em></li>
 </ul>
 
-End of tempory quick-fix.
+End of temporary quick-fix.
 
 <ul>
 	<li><em><strong>cd /home/pi/thelinkbox*</strong></em></li>
@@ -232,7 +232,7 @@ place cursor at 2nd line, replace value "W1AW" with correct value<br>
 In the end, the line should look like this:<br>
 <em>; ConferenceCall = W1AW</em><br>
 <em> ConferenceCall = ON1ARF-L</em><br>
-Althou it is not strictly necessairy, it is usually a good idea, when modifying a configuration file, to keep a copy of the lines for later reference. Adding a ';' in front of the linux will invalidate it.<br>
+Although it is not strictly necessary, it is usually a good idea, when modifying a configuration file, to keep a copy of the lines for later reference. Adding a ';' in front of the linux will invalidate it.<br>
 
 &nbsp;
 <h4><strong>Step 7: modify port0.conf</strong></h4>
@@ -333,7 +333,7 @@ Thelinkbox can also be controlled using DTMF. See the file "tlb.cmds" for a list
 
 &nbsp;
 <h4><strong>Step 10: setting audio-levels</strong></h4>
-Setting the audio-levels of the echolink node is very important. It must be set sufficiently high for the vox-controlled carrier-sence mechanisme to work correctly. Setting it to high will result in distorted audio.
+Setting the audio-levels of the echolink node is very important. It must be set sufficiently high for the vox-controlled carrier-sense mechanism to work correctly. Setting it too high will result in distorted audio.
 
 &nbsp;
 
@@ -368,7 +368,7 @@ Using standard handheld radios and off-the-shelf USB audio-fob devices, it is no
 </ul>
 &nbsp;
 
-Especially DTMF decoding seams to require very sensitive to the volume settings of the radio and capture gain. Setting the volume of the tranceiver to high can result in very bad performance for DTMF decoding.
+Especially DTMF decoding seams to require very sensitive to the volume settings of the radio and capture gain. Setting the volume of the transceiver too high can result in very bad performance for DTMF decoding.
 
 &nbsp;
 
@@ -394,7 +394,7 @@ For more information and discussions on thelinkbox or echolink in general, there
 &nbsp;
 <h4><strong>Hardware interface to connect Raspberry pi to the transceiver
 </strong></h4>
-Connecting the radio to the raspberry pi can be done in a number of different ways. Most of them are simular to the interfaces using for "digital mode" communication (RTTY, PSK, ...) on HF or for the "c2gmsk project".
+Connecting the radio to the raspberry pi can be done in a number of different ways. Most of them are similar to the interfaces using for "digital mode" communication (RTTY, PSK, ...) on HF or for the "c2gmsk project".
 
 &nbsp;
 
@@ -432,7 +432,7 @@ T = Transistor (NPN)</pre>
 
 <strong>Using a USB-to-serial adapter</strong>
 
-If switching the PTT of the tranceiver is done via one of the control-signals of a serial adapter (an approach very common in commercial, the following changes need to be done:
+If switching the PTT of the transceiver is done via one of the control-signals of a serial adapter (an approach very common in commercial, the following changes need to be done:
 <ul>
 	<li>In the configuration file "<strong>port0.conf</strong>", "<strong>TxKeyMethod</strong>" must be set to <strong>3</strong> (RTS)</li>
 	<li>In the configuration file "<strong>port0.conf</strong>", "<strong>DevName</strong>" must be set to the serial device used for PTT switching. When using a USB-to-serial adapter, that device will be called "<strong>/dev/ttyUSB0</strong>".</li>

@@ -1,6 +1,6 @@
 &nbsp;
 <h2 style="text-align: center;">Installation procedure for setting up an echolink node on a raspberry pi using thelinkbox.</h2>
-<p style="text-align: left;">This document is part of the "build a echolink linknode for less then 100 euro" project and is aimed at people who want to learn more about the raspberry pi or about setting up "infrastructure devices". For this reason, the installation guide considers a very specific hardware setup:</p>
+<p style="text-align: left;">This document is part of the "build a echolink linknode for less than 100 euro" project and is aimed at people who want to learn more about the raspberry pi or about setting up "infrastructure devices". For this reason, the installation guide considers a very specific hardware setup:</p>
 
 <ul>
 	<li>raspberry pi as computing device</li>

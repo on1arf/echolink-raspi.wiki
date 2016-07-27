@@ -109,8 +109,8 @@ Information on how to set up portforwarding for echolink can be found on the <a 
 <h4>Step 4: download source + compile + install "thelinkbox"</h4>
 Execute the following commands:
 <ul>
-	<li><em><strong>wget http://download.thelinkbox.net/thelinkbox-latest.tgz</strong></em></li>
-	<li><em><strong>tar zxvf thelinkbox-latest.tgz</strong></em></li>
+	<li><em><strong>wget http://download.thelinkbox.net/thelinkbox-0.55.tgz</strong></em></li>
+	<li><em><strong>tar zxvf thelinkbox-0.55.tgz</strong></em></li>
 </ul>
 _<em>Erratum<em>_ added:
 As reported by a number of people, the source-code on "download.thelinkbox.net" does not yet seams to contain the code-changes to add support for GPIO input/output.
@@ -154,9 +154,9 @@ Execute the following commands:
 </ul>
 <ul>
 	<li>copy three sample configuration files:<br>
-<em><strong>cp ../thelinkbox-0.53/tlb.conf.sample tlb.conf</strong></em><br>
-<em><strong>cp ../thelinkbox-0.53/port.conf.sample port0.conf</strong></em><br>
-<em><strong>cp ../thelinkbox-0.53/tlb.cmds.sample tlb.cmds</strong></em></li><br>
+<em><strong>cp ../thelinkbox-0.55/tlb.conf.sample tlb.conf</strong></em><br>
+<em><strong>cp ../thelinkbox-0.55/port.conf.sample port0.conf</strong></em><br>
+<em><strong>cp ../thelinkbox-0.55/tlb.cmds.sample tlb.cmds</strong></em></li><br>
 </ul>
 &nbsp;
 <h4>Step 6: modify tlb.conf</h4>
